@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+.dart_tool/
+coverage/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+key.properties
+*.jks
+*.keystore
+*.pem
+local.properties
+
+# Logs
+*.log
+
+# Release signing
+*.p12
+*.mobileprovision

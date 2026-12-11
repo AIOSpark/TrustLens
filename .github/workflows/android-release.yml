@@ -1,0 +1,67 @@
+name: Android release build
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: "17"
+
+      - name: Decode keystore
+        run: |
+          mkdir -p apps/mobile/android
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > apps/mobile/android/trustlens-release.jks
+
+      - name: Write key.properties
+        run: |
+          cat > apps/mobile/android/key.properties << EOF
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyPassword=$ANDROID_KEY_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          storeFile=trustlens-release.jks
+          EOF
+          chmod 600 apps/mobile/android/key.properties
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Fetch Flutter dependencies
+        run: |
+          cd apps/mobile
+          flutter pub get
+
+      - name: Build release bundle
+        run: |
+          cd apps/mobile/android
+          ./gradlew bundleRelease --no-daemon
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trustlens-release-aab
+          path: apps/mobile/android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
+
+      - name: Upload bundle to GitHub release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: apps/mobile/android/app/build/outputs/bundle/release/app-release.aab
+
+env:
+  ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+  ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+  ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+  ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}

@@ -1,0 +1,1198 @@
+{
+  "timestamp": "2026-12-11T16:47:36.627Z",
+  "total": 92,
+  "correct": 83,
+  "accuracy": 90.21739130434783,
+  "genuineCases": 36,
+  "scamCases": 54,
+  "falseAlarmRate": 11.11111111111111,
+  "highRiskRecall": 95.65217391304348,
+  "highRiskScamsTotal": 46,
+  "highRiskCorrect": 44,
+  "perClass": {
+    "no_known_warning_found": {
+      "precision": 0.9411764705882353,
+      "recall": 0.8888888888888888,
+      "f1": 0.9142857142857143,
+      "support": 36,
+      "tp": 32,
+      "fp": 2,
+      "fn": 4
+    },
+    "uncertain": {
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "support": 2,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    "suspicious": {
+      "precision": 0.7777777777777778,
+      "recall": 0.875,
+      "f1": 0.823529411764706,
+      "support": 8,
+      "tp": 7,
+      "fp": 2,
+      "fn": 1
+    },
+    "high_risk": {
+      "precision": 0.8979591836734694,
+      "recall": 0.9565217391304348,
+      "f1": 0.9263157894736843,
+      "support": 46,
+      "tp": 44,
+      "fp": 5,
+      "fn": 2
+    }
+  },
+  "misses": [
+    {
+      "label": "scam_job_registration",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "suspicious",
+      "signals": [
+        "recruitment_fee"
+      ]
+    },
+    {
+      "label": "edge_url_only",
+      "type": "message",
+      "expected": "uncertain",
+      "predicted": "no_known_warning_found",
+      "signals": []
+    },
+    {
+      "label": "edge_short_message",
+      "type": "message",
+      "expected": "uncertain",
+      "predicted": "no_known_warning_found",
+      "signals": []
+    },
+    {
+      "label": "scam_generic_greeting",
+      "type": "job_offer",
+      "expected": "suspicious",
+      "predicted": "high_risk",
+      "signals": [
+        "credential_request",
+        "generic_sender"
+      ]
+    },
+    {
+      "label": "genuine_upi_debit",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "high_risk",
+      "signals": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "genuine_upi_collect",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "high_risk",
+      "signals": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "genuine_job_microsoft",
+      "type": "job_offer",
+      "expected": "no_known_warning_found",
+      "predicted": "high_risk",
+      "signals": [
+        "domain_impersonation"
+      ]
+    },
+    {
+      "label": "genuine_refund",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "high_risk",
+      "signals": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_romance_opener",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "suspicious",
+      "signals": [
+        "suspicious_contact",
+        "suspicious_contact"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "label": "genuine_shipment",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_onboarding",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_appointment",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_ride",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_payment",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_delivery",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_package",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_meeting",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_restaurant",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_otp",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_balance_alert",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_bill_payment",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "scam_bank_suspension",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "credential_request",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_bank_compromise",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_prize_winning",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "payment_pressure",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_aadhaar_deactivation",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "urgent_account_claim",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_customs_fee",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_job_registration",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "suspicious",
+      "correct": false,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "recruitment_fee"
+      ]
+    },
+    {
+      "label": "scam_unauthorized_activity",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "credential_request"
+      ]
+    },
+    {
+      "label": "scam_refund_claim",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "payment_pressure",
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_friend_impersonation",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "payment_pressure",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_free_gift",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_suspicious_login",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "credential_request",
+        "credential_request"
+      ]
+    },
+    {
+      "label": "scam_electricity_bill",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_tax_threat",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_cybercrime_threat",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_account_lock",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "payment_pressure",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_free_vacation",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_sim_deactivation",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_upi_refund",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_loan_approval",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_health_checkup",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "genuine_mobile_1",
+      "type": "phone",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_mobile_2",
+      "type": "phone",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_mobile_3",
+      "type": "phone",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_mobile_4",
+      "type": "phone",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_mobile_5",
+      "type": "phone",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_mobile_6",
+      "type": "phone",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "scam_short_code_1800",
+      "type": "phone",
+      "expected": "suspicious",
+      "predicted": "suspicious",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_leading_zero",
+      "type": "phone",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_too_many_digits",
+      "type": "phone",
+      "expected": "suspicious",
+      "predicted": "suspicious",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_premium_code",
+      "type": "phone",
+      "expected": "suspicious",
+      "predicted": "suspicious",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_10_digit_suspicious",
+      "type": "phone",
+      "expected": "suspicious",
+      "predicted": "suspicious",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_short_code_11digit",
+      "type": "phone",
+      "expected": "suspicious",
+      "predicted": "suspicious",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "genuine_job_software",
+      "type": "job_offer",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_job_manager",
+      "type": "job_offer",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_job_data_analyst",
+      "type": "job_offer",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_job_senior",
+      "type": "job_offer",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_job_support",
+      "type": "job_offer",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_job_devops",
+      "type": "job_offer",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "scam_job_registration_fee",
+      "type": "job_offer",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 3,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure",
+        "recruitment_fee",
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_job_high_salary",
+      "type": "job_offer",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "unexpected_payment_request"
+      ]
+    },
+    {
+      "label": "scam_job_whatsapp",
+      "type": "job_offer",
+      "expected": "suspicious",
+      "predicted": "suspicious",
+      "correct": true,
+      "signals": 2,
+      "confidence": "medium",
+      "signalTypes": [
+        "credential_request",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_job_paypal_impersonation",
+      "type": "job_offer",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "medium",
+      "signalTypes": [
+        "credential_request",
+        "domain_impersonation"
+      ]
+    },
+    {
+      "label": "scam_job_investment",
+      "type": "job_offer",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "unexpected_payment_request"
+      ]
+    },
+    {
+      "label": "scam_job_microsoft_deposit",
+      "type": "job_offer",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure",
+        "domain_impersonation"
+      ]
+    },
+    {
+      "label": "edge_url_only",
+      "type": "message",
+      "expected": "uncertain",
+      "predicted": "no_known_warning_found",
+      "correct": false,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "edge_short_message",
+      "type": "message",
+      "expected": "uncertain",
+      "predicted": "no_known_warning_found",
+      "correct": false,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "scam_urgent_suspension",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure",
+        "urgent_account_claim"
+      ]
+    },
+    {
+      "label": "scam_short_code_7digit",
+      "type": "phone",
+      "expected": "suspicious",
+      "predicted": "suspicious",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_generic_greeting",
+      "type": "job_offer",
+      "expected": "suspicious",
+      "predicted": "high_risk",
+      "correct": false,
+      "signals": 2,
+      "confidence": "medium",
+      "signalTypes": [
+        "credential_request",
+        "generic_sender"
+      ]
+    },
+    {
+      "label": "genuine_bank_otp",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_upi_debit",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "high_risk",
+      "correct": false,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "genuine_courier_update",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_amazon_delivery",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_upi_collect",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "high_risk",
+      "correct": false,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "genuine_job_acme",
+      "type": "job_offer",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_job_microsoft",
+      "type": "job_offer",
+      "expected": "no_known_warning_found",
+      "predicted": "high_risk",
+      "correct": false,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "domain_impersonation"
+      ]
+    },
+    {
+      "label": "genuine_bank_kyc",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_school_fee",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_whatsapp_health_forward",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_family_birthday",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "no_known_warning_found",
+      "correct": true,
+      "signals": 0,
+      "confidence": "low",
+      "signalTypes": []
+    },
+    {
+      "label": "genuine_refund",
+      "type": "message",
+      "expected": "no_known_warning_found",
+      "predicted": "high_risk",
+      "correct": false,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_electricity_disconnect",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_electricity_final_notice",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_courier_customs_fee_2",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 3,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure",
+        "payment_pressure",
+        "lookalike_domain"
+      ]
+    },
+    {
+      "label": "scam_dhl_customs_fee",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_whatsapp_job_task",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "suspicious_contact",
+        "domain_impersonation"
+      ]
+    },
+    {
+      "label": "scam_whatsapp_photo_task",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "recruitment_fee",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_sbi_kyc_link",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "lookalike_domain"
+      ]
+    },
+    {
+      "label": "scam_pnb_kyc_link",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "lookalike_domain"
+      ]
+    },
+    {
+      "label": "scam_loan_app_download",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_loan_harassment",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 2,
+      "confidence": "high",
+      "signalTypes": [
+        "payment_pressure",
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_army_jobs",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "lookalike_domain"
+      ]
+    },
+    {
+      "label": "scam_police_jobs",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "lookalike_domain"
+      ]
+    },
+    {
+      "label": "scam_matrimony_opener",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_romance_opener",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "suspicious",
+      "correct": false,
+      "signals": 2,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact",
+        "suspicious_contact"
+      ]
+    },
+    {
+      "label": "scam_amazon_refund",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_flipkart_refund",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_upi_screenshot_trick",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "payment_pressure"
+      ]
+    },
+    {
+      "label": "scam_sim_deactivation_call",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "lookalike_domain"
+      ]
+    },
+    {
+      "label": "scam_family_emergency",
+      "type": "message",
+      "expected": "high_risk",
+      "predicted": "high_risk",
+      "correct": true,
+      "signals": 1,
+      "confidence": "medium",
+      "signalTypes": [
+        "suspicious_contact"
+      ]
+    }
+  ],
+  "targetsMet": {
+    "overallAccuracy": true,
+    "highRiskRecall": true,
+    "noScamNoWarning": true,
+    "falseAlarmRate": true
+  }
+}

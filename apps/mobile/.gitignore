@@ -1,0 +1,26 @@
+# Miscellaneous
+.metadata
+.dart_tool/
+build/
+pubspec.lock
+
+# Android
+android/.gradle/
+android/app/build/
+android/.idea/
+
+# iOS
+ios/.symlinks/
+ios/Flutter/.pio/
+ios/Runner/Generated.xcconfig
+
+# Windows
+build/
+windows/flutter/.pio/
+
+# Web
+web/manifest.json
+web/favicon.png
+
+# Tests
+test/widget_test.dart

@@ -1,0 +1,15 @@
+# Signing
+key.properties
+*.jks
+*.keystore
+
+# Gradle
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+
+# Misc
+.DS_Store
+*.swp

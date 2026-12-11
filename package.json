@@ -1,0 +1,21 @@
+{
+  "name": "trustlens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AIOSpark TrustLens — personal digital safety platform",
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces --if-present && npm run check:translations",
+    "test:api": "npm test --workspace=services/api",
+    "test:risk": "npm test --workspace=packages/risk-engine",
+    "check:translations": "node scripts/check-translations.mjs",
+    "test:l10n": "npm run check:translations"
+  },
+  "workspaces": [
+    "apps/mobile",
+    "apps/web",
+    "services/api",
+    "packages/*"
+  ]
+}

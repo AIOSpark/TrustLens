@@ -1,0 +1,33 @@
+name: trustlens
+description: "AIOSpark TrustLens — personal digital safety for Android."
+publish_to: 'none'
+version: 0.9.0+1
+
+environment:
+  sdk: ">=3.2.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  go_router: ^14.0.0
+  http: ^1.2.0
+  shared_preferences: ^2.2.2
+  flutter_secure_storage: ^9.2.2
+  intl: ^0.19.0
+  flutter_localizations:
+    sdk: flutter
+  url_launcher: ^6.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  android:
+    app_name: TrustLens
+    adaptive_icon_background: "#0A84FF"
+    adaptive_icon_foreground: "assets/icon-foreground.png"
