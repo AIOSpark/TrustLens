@@ -66,6 +66,34 @@ export function registerPlugins(
   // Per-IP rate limiting
   app.addHook("onRequest", rateLimitMiddleware(cfg));
 
+  // CORS. Requests with no Origin header (the mobile app) are not affected.
+  // Only the configured web origins get CORS headers, and credentials are
+  // never combined with a wildcard origin.
+  const allowedOrigins = new Set(
+    (cfg.corsOrigins ?? []).map((origin) => origin.replace(/\/$/, ""))
+  );
+
+  app.addHook("onRequest", async (request: FastifyRequest, reply: FastifyReply) => {
+    const origin = request.headers.origin;
+    if (!origin) return;
+    if (!allowedOrigins.has(origin.replace(/\/$/, ""))) return;
+
+    reply.header("access-control-allow-origin", origin);
+    reply.header("vary", "Origin");
+    reply.header("access-control-allow-credentials", "true");
+    reply.header("access-control-allow-methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+    reply.header(
+      "access-control-allow-headers",
+      request.headers["access-control-request-headers"] ?? "content-type,authorization"
+    );
+    reply.header("access-control-max-age", "86400");
+  });
+
+  // Answer CORS preflight requests from the web app.
+  app.options("/*", async (_request: FastifyRequest, reply: FastifyReply) => {
+    return reply.code(204).send();
+  });
+
   if (done) {
     done();
   }

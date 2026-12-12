@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/build
+**/.next
+**/.dart_tool
+**/.gradle
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+**/*.log
+**/*.jks
+**/*.keystore
