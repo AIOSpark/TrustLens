@@ -191,6 +191,8 @@ class AppLocalizations {
       'qrTextHint': 'QR code text',
       'pleasePasteQr': 'Please paste the QR code text to check.',
       'qrScanUnavailable': 'Camera scan is not available in this build. Paste the code text instead.',
+      'privacy_policy': 'Privacy Policy',
+      'terms_of_service': 'Terms of Service',
     },
     'hi': {
       'appTitle': 'TrustLens',
@@ -377,6 +379,8 @@ class AppLocalizations {
       'qrTextHint': 'QR कोड का टेक्स्ट',
       'pleasePasteQr': 'कृपया जांचने के लिए QR कोड का टेक्स्ट पेस्ट करें।',
       'qrScanUnavailable': 'इस बिल्ड में कैमरा स्कैन उपलब्ध नहीं है। कोड का टेक्स्ट पेस्ट करें।',
+      'privacy_policy': 'गोपनीयता नीति',
+      'terms_of_service': 'सेवा की शर्तें',
     },
   };
 

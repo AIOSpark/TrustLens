@@ -1,9 +1,9 @@
-import 'dart:io';
 import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../l10n/localizations.dart';
 
 class LegalScreen extends StatefulWidget {
   const LegalScreen({super.key});
@@ -29,18 +29,16 @@ class _LegalScreenState extends State<LegalScreen> {
       final raw = await file.readAsString();
       final doc = jsonDecode(raw) as Map<String, dynamic>;
       final text = doc['content'] as String?;
-      if (privacy != null) {
-        setState(() {
-          if (privacy) {
-            _privacyText = text ?? '';
-            _privacyLoaded = true;
-          } else {
-            _termsText = text ?? '';
-            _termsLoaded = true;
-          }
-        });
-      }
-    } catch (e) {
+      setState(() {
+        if (privacy) {
+          _privacyText = text ?? '';
+          _privacyLoaded = true;
+        } else {
+          _termsText = text ?? '';
+          _termsLoaded = true;
+        }
+      });
+    } catch (_) {
       setState(() {
         if (privacy) {
           _privacyFailed = true;
@@ -60,10 +58,10 @@ class _LegalScreenState extends State<LegalScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: t.legal,
+        title: Text(t.translate('legal')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
@@ -73,21 +71,21 @@ class _LegalScreenState extends State<LegalScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           _sectionCard(
-            context,
-            t.privacyPolicy,
+            t.translate('privacy_policy'),
             _privacyText,
             _privacyLoaded,
             _privacyFailed,
             'assets/legal/privacy-policy.json',
+            true,
           ),
           const SizedBox(height: 16),
           _sectionCard(
-            context,
-            t.termsOfService,
+            t.translate('terms_of_service'),
             _termsText,
             _termsLoaded,
             _termsFailed,
             'assets/legal/terms-of-service.json',
+            false,
           ),
         ],
       ),
@@ -95,14 +93,14 @@ class _LegalScreenState extends State<LegalScreen> {
   }
 
   Widget _sectionCard(
-    BuildContext context,
     String title,
     String text,
     bool loaded,
     bool failed,
     String path,
+    bool privacy,
   ) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -121,20 +119,18 @@ class _LegalScreenState extends State<LegalScreen> {
               )
             else if (failed)
               Text(
-                t.legalFileLoadFailed,
+                t.translate('legalFileLoadFailed'),
                 style: const TextStyle(color: Colors.red),
               )
             else
               LinearProgressIndicator(
                 backgroundColor: Colors.grey[200],
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
+                valueColor: const AlwaysStoppedAnimation<Color>(Colors.blue),
               ),
             const SizedBox(height: 8),
             TextButton(
-              onPressed: loaded
-                  ? null
-                  : () => _loadFile(path, title == t.privacyPolicy),
-              child: Text(t.legalRetry),
+              onPressed: loaded ? null : () => _loadFile(path, privacy),
+              child: Text(t.translate('legalRetry')),
             ),
           ],
         ),

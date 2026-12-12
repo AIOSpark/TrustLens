@@ -22,6 +22,10 @@
 # Keep R8 from stripping Flutter generated classes
 -keep class * extends io.flutter.embedding.* { *; }
 
+# Keep Android entry points and Play Core
+-dontwarn com.google.android.play.core.**
+-keep class in.aiospark.trustlens.MainActivity { *; }
+-keep class * extends android.app.Activity { *; }
+
 # Obfuscation
--repackageclasses
 -allowaccessmodification

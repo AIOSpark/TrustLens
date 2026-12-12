@@ -119,7 +119,7 @@ void main() {
 }
 
 Map<String, dynamic> _parseArb(String content) {
-  final json = {};
+  final json = <String, dynamic>{};
   final regex = RegExp(r'"([^"]+)":\s*"([^"]*)"');
   for (final match in regex.allMatches(content)) {
     json[match.group(1)!] = match.group(2)!;

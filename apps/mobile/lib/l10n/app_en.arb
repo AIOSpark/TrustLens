@@ -64,6 +64,8 @@
   "legal": "Legal",
   "privacyPolicy": "Privacy Policy",
   "termsOfService": "Terms of Service",
+  "privacy_policy": "Privacy Policy",
+  "terms_of_service": "Terms of Service",
   "legalFileLoadFailed": "Could not load the legal file. Tap Retry to try again.",
   "legalRetry": "Retry",
   "familyNotReady": "Family sharing is not ready yet. When it is, you can invite family members to review checks with you.",

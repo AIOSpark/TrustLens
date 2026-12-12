@@ -27,7 +27,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
-  android:
-    app_name: TrustLens
-    adaptive_icon_background: "#0A84FF"
-    adaptive_icon_foreground: "assets/icon-foreground.png"
+  assets:
+    - assets/legal/
