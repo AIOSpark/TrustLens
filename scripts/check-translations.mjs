@@ -20,6 +20,8 @@ function stripAllowed(text) {
     s = s.replace(new RegExp(w, 'g'), '');
   }
   s = s.replace(TEMPLATE_PLACEHOLDER, '');
+  // Placeholders such as {code} and {url} are not user-visible text.
+  s = s.replace(/\{[^}]+\}/g, '');
   s = s.replace(/[0-9]/g, '');
   return s;
 }

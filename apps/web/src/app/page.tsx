@@ -9,8 +9,9 @@ export default function HomePage() {
         <p className="landing-tagline">Check before you trust.</p>
 
         <p className="landing-intro" style={{ marginTop: "18px" }}>
-          Paste a message, link, phone number, QR code, document, or job offer.
+          Check a message, link, phone number or QR code on this page.
           TrustLens looks for common scam patterns and explains what it found in plain language.
+          Document and job-offer checks are in the mobile app.
         </p>
 
         <div className="landing-checks" style={{ marginTop: "22px" }}>
@@ -19,21 +20,25 @@ export default function HomePage() {
               icon="💬"
               title="Message check"
               text="Urgency, credential requests, impersonation, and suspicious payment instructions in a message."
+              href="/check/message"
             />
             <CheckItem
               icon="🔗"
               title="Link check"
               text="Domains, short links, lookalike domains, and redirect chains before you tap them."
+              href="/check/url"
             />
             <CheckItem
               icon="📱"
               title="Phone check"
               text="An India-focused phone number check for reports and unusual request patterns."
+              href="/check/phone"
             />
             <CheckItem
               icon="📷"
               title="QR check"
-              text="Decode a QR code and see what it asks you to do before you open it."
+              text="Check the text inside a QR code before you open it."
+              href="/check/qr"
             />
             <CheckItem
               icon="📄"
@@ -109,12 +114,30 @@ export default function HomePage() {
   );
 }
 
-function CheckItem({ icon, title, text }: { icon: string; title: string; text: string }) {
-  return (
+function CheckItem({
+  icon,
+  title,
+  text,
+  href,
+}: {
+  icon: string;
+  title: string;
+  text: string;
+  href?: string;
+}) {
+  const body = (
     <div className="card check-item" style={{ textAlign: "left" }}>
       <div style={{ fontSize: "22px", marginBottom: "6px" }}>{icon}</div>
       <div style={{ fontWeight: 600, marginBottom: "4px", fontSize: "15px" }}>{title}</div>
       <div className="text-secondary" style={{ fontSize: "14px", lineHeight: 1.45 }}>{text}</div>
     </div>
+  );
+
+  if (!href) return body;
+
+  return (
+    <Link href={href} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
+      {body}
+    </Link>
   );
 }

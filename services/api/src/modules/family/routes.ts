@@ -511,6 +511,7 @@ export function familyRoutes(app: FastifyInstance): void {
 
     const alerts = (circle.alerts || []).slice(0, limit).map((a: any) => ({
       id: a.id,
+      userId: a.userId,
       checkType: a.checkType,
       classification: a.classification,
       reason: a.reason,

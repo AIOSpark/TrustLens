@@ -566,11 +566,21 @@ class _FamilyScreenState extends State<FamilyScreen> {
     );
   }
 
+  /// The API creates alerts only for high_risk checks, and only the person
+  /// who created an alert may share its content.
+  bool _canShareAlert(FamilyAlert alert) {
+    final isCreator = alert.userId.isNotEmpty && alert.userId == _userId;
+    return isCreator && alert.classification == "high_risk";
+  }
+
   Widget _alertRow(
     AppLocalizations l10n,
     FamilyCircle circle,
     FamilyAlert alert,
   ) {
+    final isCreator = alert.userId.isNotEmpty && alert.userId == _userId;
+    final canShare = _canShareAlert(alert);
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Card(
@@ -626,13 +636,24 @@ class _FamilyScreenState extends State<FamilyScreen> {
                           ),
                     ),
                   ),
-                  Switch(
-                    value: alert.sharedContent,
-                    onChanged: (value) => _toggleShare(circle, alert, value),
-                    activeColor: DesignTokens.secondary,
-                  ),
+                  if (canShare)
+                    Switch(
+                      value: alert.sharedContent,
+                      onChanged: (value) => _toggleShare(circle, alert, value),
+                      activeColor: DesignTokens.secondary,
+                    ),
                 ],
               ),
+              if (!isCreator)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    l10n.translate("errorNotAuthor"),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: DesignTokens.secondary,
+                        ),
+                  ),
+                ),
             ],
           ),
         ),

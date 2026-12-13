@@ -1,4 +1,5 @@
-import Fastify, { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
+import { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
+import { redactLogObject, redactString } from "../plugins/logging.js";
 
 // Correlation ID generator
 function generateCorrelationId(): string {
@@ -6,7 +7,7 @@ function generateCorrelationId(): string {
 }
 
 export function loggingMiddleware(app: FastifyInstance): void {
-  app.addHook("onRequest", async (request: FastifyRequest, reply: FastifyReply) => {
+  app.addHook("onRequest", async (request: FastifyRequest, _reply: FastifyReply) => {
     // Generate or extract correlation ID
     const correlationId = request.headers["x-correlation-id"] as string ||
       generateCorrelationId();
@@ -17,7 +18,7 @@ export function loggingMiddleware(app: FastifyInstance): void {
     (request as any).startTime = Date.now();
 
     // Only metadata is logged. The request body is never written to logs.
-    app.log.info({
+    app.log.info(redactLogObject({
       event: "request_started",
       method: request.method,
       path: request.routerPath || request.url,
@@ -25,7 +26,7 @@ export function loggingMiddleware(app: FastifyInstance): void {
       ip: request.ip,
       userAgent: request.headers["user-agent"],
       userId: (request as any).user?.sub,
-    });
+    }));
   });
 
   app.addHook("onResponse", async (request: FastifyRequest, reply: FastifyReply) => {
@@ -34,14 +35,14 @@ export function loggingMiddleware(app: FastifyInstance): void {
     const correlationId = (request as any).correlationId;
 
     // Only metadata is logged. The request body is never written to logs.
-    app.log.info({
+    app.log.info(redactLogObject({
       event: "request_completed",
       method: request.method,
       path: request.routerPath || request.url,
       statusCode: reply.statusCode,
       correlationId,
       latencyMs,
-    });
+    }));
   });
 
   app.addHook("onError", async (request: FastifyRequest, reply: FastifyReply, error: Error) => {
@@ -49,8 +50,8 @@ export function loggingMiddleware(app: FastifyInstance): void {
     const startTime = (request as any).startTime || Date.now();
     const latencyMs = Date.now() - startTime;
 
-    // Only metadata is logged. The request body is never written to logs.
-    app.log.error({
+    // Only metadata is logged. The error text is redacted as an extra guard.
+    app.log.error(redactLogObject({
       event: "request_error",
       method: request.method,
       path: request.routerPath || request.url,
@@ -58,7 +59,7 @@ export function loggingMiddleware(app: FastifyInstance): void {
       correlationId,
       latencyMs,
       errorName: error.name,
-      errorMessage: error.message,
-    });
+      errorMessage: redactString(error.message),
+    }));
   });
 }

@@ -78,6 +78,7 @@ class FamilyMember {
 
 class FamilyAlert {
   final String id;
+  final String userId;
   final String checkType;
   final String classification;
   final String reason;
@@ -86,6 +87,7 @@ class FamilyAlert {
 
   FamilyAlert({
     required this.id,
+    this.userId = "",
     required this.checkType,
     required this.classification,
     required this.reason,
@@ -96,6 +98,7 @@ class FamilyAlert {
   factory FamilyAlert.fromJson(Map<String, dynamic> json) {
     return FamilyAlert(
       id: json["id"]?.toString() ?? "",
+      userId: json["userId"]?.toString() ?? "",
       checkType: json["checkType"]?.toString() ?? "",
       classification: json["classification"]?.toString() ?? "high_risk",
       reason: json["reason"]?.toString() ?? "",
@@ -107,6 +110,7 @@ class FamilyAlert {
   FamilyAlert copyWith({bool? sharedContent}) {
     return FamilyAlert(
       id: id,
+      userId: userId,
       checkType: checkType,
       classification: classification,
       reason: reason,

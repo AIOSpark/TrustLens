@@ -1,13 +1,14 @@
 import "../l10n/localizations.dart";
 import "api_client.dart";
+import "api_config.dart";
 
 /// Turn an API error code into text from the translation files.
 String apiErrorText(AppLocalizations l10n, ApiErrorCode? code) {
   switch (code) {
     case ApiErrorCode.network:
-      return l10n.translate("errorNetwork");
+      return "${l10n.translate("errorNetwork")}\n${_apiAddress()}";
     case ApiErrorCode.timeout:
-      return l10n.translate("errorTimeout");
+      return "${l10n.translate("errorTimeout")}\n${_apiAddress()}";
     case ApiErrorCode.unauthorized:
       return l10n.translate("errorSessionExpired");
     case ApiErrorCode.rateLimited:
@@ -43,5 +44,14 @@ String apiErrorText(AppLocalizations l10n, ApiErrorCode? code) {
     case ApiErrorCode.server:
     case null:
       return l10n.translate("errorServer");
+  }
+}
+
+/// The API address the app tried to reach. Never throws.
+String _apiAddress() {
+  try {
+    return ApiConfig.baseUrl;
+  } catch (_) {
+    return "API_BASE_URL is not set";
   }
 }

@@ -158,9 +158,19 @@ class _PhoneCheckScreenState extends State<PhoneCheckScreen> {
                             color: DesignTokens.warning, size: 20),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: Text(
-                            errorText,
-                            style: Theme.of(context).textTheme.bodyMedium,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                errorText,
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                              TextButton.icon(
+                                onPressed: _checking ? null : _runCheck,
+                                icon: const Icon(Icons.refresh, size: 18),
+                                label: Text(l10n.translate("retry")),
+                              ),
+                            ],
                           ),
                         ),
                       ],

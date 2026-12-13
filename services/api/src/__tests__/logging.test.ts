@@ -1,7 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
+import { Writable } from "node:stream";
+import Fastify from "fastify";
 import { setTestEnv } from "../config/index.js";
 import { resetMockDb, testConfig } from "./setup.js";
 import { rateLimitStore } from "../plugins/index.js";
+import { redactLogArguments, redactLogObject } from "../plugins/logging.js";
 
 async function buildAppWithLogging() {
   const app = (await import("fastify")).fastify({
@@ -138,5 +141,63 @@ describe("logging middleware", () => {
       expect(log.method).toBe("POST");
       expect(log.statusCode).toBeDefined();
     }
+  });
+});
+
+describe("log redaction", () => {
+  it("masks check text, URLs, phone numbers and error text in every log line", async () => {
+    const lines: string[] = [];
+    const stream = new Writable({
+      write(chunk, _encoding, callback) {
+        lines.push(chunk.toString());
+        callback();
+      },
+    });
+
+    const rawText = "Your account is blocked. Pay now and send the OTP to this number.";
+    const rawUrl = "https://scam.example.net/pay?user=secret";
+    const rawPhone = "+919876543210";
+
+    const app = Fastify({
+      logger: {
+        level: "info",
+        stream,
+        formatters: { log: redactLogObject },
+        hooks: {
+          logMethod(args: any[], method: (...values: any[]) => void) {
+            method.apply(this, redactLogArguments(args));
+          },
+        },
+      } as any,
+    });
+
+    app.post("/api/v1/checks/job-offer", async (req, reply) => {
+      // A route that logs content fields by mistake must still be safe.
+      req.log.info({
+        event: "job_offer_check",
+        textPreview: rawText,
+        urlPreview: rawUrl,
+        phoneNumber: rawPhone,
+        documentText: rawText,
+      });
+      throw new Error(`Failed to check ${rawUrl} for ${rawPhone}`);
+    });
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/api/v1/checks/job-offer",
+      payload: { text: rawText },
+    });
+    expect(response.statusCode).toBe(500);
+
+    await app.close();
+
+    const output = lines.join("\n");
+    expect(output.length).toBeGreaterThan(0);
+    expect(output).not.toContain(rawText);
+    expect(output).not.toContain(rawUrl);
+    expect(output).not.toContain(rawPhone);
+    expect(output).not.toContain("scam.example.net");
+    expect(output).toContain("[redacted");
   });
 });

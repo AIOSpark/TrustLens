@@ -51,6 +51,9 @@ export function registerPlugins(
   cfg: typeof config,
   done?: () => void
 ): void {
+  // Request logging with correlation IDs. Every payload is redacted.
+  loggingPlugin(app);
+
   // Secure headers via onRequest hook
   app.addHook("onRequest", async (request: FastifyRequest, reply: FastifyReply) => {
     reply.header("x-frame-options", "DENY");

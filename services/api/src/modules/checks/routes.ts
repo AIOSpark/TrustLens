@@ -25,6 +25,7 @@ import { SIGNAL_SOURCES, SIGNAL_EXPLANATIONS, type SignalType } from "@trustlens
 import { extractTextFromFile, OcrError, isOcrAvailable } from "../../providers/ocr.js";
 import { analyzeQrPayload, parseQrPayload } from "./qr.js";
 import { buildAuthHook } from "../../security/auth-middleware.js";
+import { maskContentPreview } from "../../plugins/logging.js";
 // Re-export createMessageSignal aliased as createSignal, plus SignalType, SIGNAL_SOURCES, SIGNAL_EXPLANATIONS for message.ts
 
 export { parseQrPayload };
@@ -123,15 +124,15 @@ export function checksRoutes(app: FastifyInstance, cfg: typeof config): void {
       });
     }
 
-    // Redacted logging only
-    const redactedText = text.length > 50 ? text.slice(0, 50) + "…" : text;
+    // Redacted logging only: no part of the message text is written.
     req.log.info({
       event: "message_check",
       checkId: responsePayload.checkId,
       classification: result.classification,
       confidence: result.confidence,
       signalCount: result.signals.length,
-      textPreview: redactedText,
+      textPreview: maskContentPreview(text),
+      textLength: text.length,
     });
 
     return reply.code(200).send(responsePayload);
@@ -257,16 +258,16 @@ export function checksRoutes(app: FastifyInstance, cfg: typeof config): void {
       });
     }
 
-    // Log (redacted)
-    const redactedUrl = url.length > 100 ? url.slice(0, 100) + "…" : url;
+    // Log (redacted): no full URL and no final URL are written.
     req.log.info({
       event: "url_check",
       checkId,
       classification: result.classification,
       confidence: result.confidence,
       signalCount: result.signals.length,
-      urlPreview: redactedUrl,
-      finalUrl: fetchResult.finalUrl,
+      urlPreview: maskContentPreview(url),
+      urlLength: url.length,
+      finalUrl: maskContentPreview(fetchResult.finalUrl),
       redirectCount: fetchResult.redirectChain.length,
       contentLength: fetchResult.contentLength,
     });
@@ -362,7 +363,8 @@ export function checksRoutes(app: FastifyInstance, cfg: typeof config): void {
       classification: result.classification,
       confidence: result.confidence,
       signalCount: result.signals.length,
-      phoneNumber: phoneNumber.length > 15 ? phoneNumber.slice(0, 15) + "..." : phoneNumber,
+      phoneNumber: maskContentPreview(phoneNumber),
+      phoneNumberLength: phoneNumber.length,
     });
 
     return reply.code(200).send(responsePayload);
@@ -467,8 +469,7 @@ export function checksRoutes(app: FastifyInstance, cfg: typeof config): void {
       });
     }
 
-    // Log redacted — never the full decoded payload
-    const redactedPayload = payload.length > 100 ? payload.slice(0, 100) + "…" : payload;
+    // Log redacted — never the decoded payload text.
     req.log.info({
       event: "qr_check",
       checkId: responsePayload.checkId,
@@ -476,7 +477,8 @@ export function checksRoutes(app: FastifyInstance, cfg: typeof config): void {
       confidence: result.confidence,
       signalCount: result.signals.length,
       qrParsedKind: type,
-      qrPayloadPreview: redactedPayload,
+      qrPayloadPreview: maskContentPreview(payload),
+      qrPayloadLength: payload.length,
     });
 
     return reply.code(200).send(responsePayload);
@@ -705,7 +707,7 @@ export function checksRoutes(app: FastifyInstance, cfg: typeof config): void {
       classification: result.classification,
       confidence: result.confidence,
       signalCount: result.signals.length,
-      fileName,
+      fileName: maskContentPreview(fileName),
       fileSize,
       textLength: extractedText.length,
       fieldsRead,
@@ -801,7 +803,8 @@ export function checksRoutes(app: FastifyInstance, cfg: typeof config): void {
       classification: result.classification,
       confidence: result.confidence,
       signalCount: result.signals.length,
-      textPreview: text.length > 100 ? text.slice(0, 100) + "..." : text,
+      textPreview: maskContentPreview(text),
+      textLength: text.length,
     });
 
     return reply.code(200).send(responsePayload);

@@ -4,11 +4,23 @@ import { registerRoutes } from "./routes/index.js";
 import { config } from "./config/index.js";
 import { connect } from "./providers/mongodb.js";
 import { serializerCompiler, validatorCompiler } from "fastify-type-provider-zod";
+import { redactLogArguments, redactLogObject } from "./plugins/logging.js";
 
 const fastify: FastifyInstance = Fastify({
   logger: {
     level: config.logLevel,
-  },
+    // Belt and braces: no log line can carry raw user content, even if a
+    // future route forgets to mask a field.
+    formatters: {
+      log: redactLogObject,
+    },
+    hooks: {
+      // The message string is added after formatters.log, so redact it here.
+      logMethod(args: any[], method: (...values: any[]) => void) {
+        method.apply(this, redactLogArguments(args));
+      },
+    },
+  } as any,
   bodyLimit: config.bodySizeLimit,
   connectionTimeout: 10_000,
   requestTimeout: 30_000,
