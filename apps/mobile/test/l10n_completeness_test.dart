@@ -38,6 +38,8 @@ void main() {
   test('Non-English translations have no Latin letters except allowed words',
       () {
     final allowedWords = [
+      'https',
+      'http',
       'TrustLens',
       'AIOSpark',
       'UPI',

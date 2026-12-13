@@ -49,9 +49,6 @@ String apiErrorText(AppLocalizations l10n, ApiErrorCode? code) {
 
 /// The API address the app tried to reach. Never throws.
 String _apiAddress() {
-  try {
-    return ApiConfig.baseUrl;
-  } catch (_) {
-    return "API_BASE_URL is not set";
-  }
+  final address = ApiConfig.safeBaseUrl;
+  return address.isEmpty ? "API_BASE_URL is not set" : address;
 }

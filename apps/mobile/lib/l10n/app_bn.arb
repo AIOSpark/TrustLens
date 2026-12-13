@@ -208,5 +208,18 @@
   "qrPasteExample": "উদাহরণ: পেমেন্ট লিঙ্ক, UPI ঠিকানা বা বার্তা.",
   "qrTextHint": "QR কোডের লেখা",
   "pleasePasteQr": "যাচাই করতে QR কোডের লেখা পেস্ট করুন.",
-  "qrScanUnavailable": "এই বিল্ডে ক্যামেরা স্ক্যান নেই. কোডের লেখা পেস্ট করুন."
+  "qrScanUnavailable": "এই বিল্ডে ক্যামেরা স্ক্যান নেই. কোডের লেখা পেস্ট করুন.",
+  "serverAddress": "সার্ভার ঠিকানা",
+  "serverAddressHelp": "http বা https ঠিকানা ব্যবহার করুন. পথ না দিলে অ্যাপ ডিফল্ট পথ যোগ করবে.",
+  "serverAddressInvalid": "সঠিক http বা https ঠিকানা লিখুন.",
+  "serverAddressInUse": "অ্যাপ প্রতিটি অনুরোধে এই ঠিকানাই ব্যবহার করে.",
+  "serverAddressSaved": "সার্ভার ঠিকানা সংরক্ষণ হয়েছে.",
+  "serverAddressReset": "সার্ভার ঠিকানা আবার ডিফল্টে এসেছে.",
+  "testConnection": "সংযোগ পরীক্ষা",
+  "testingConnection": "সংযোগ পরীক্ষা হচ্ছে...",
+  "connectionOk": "সংযুক্ত",
+  "connectionFailed": "সংযোগ করা যায়নি.",
+  "serverVersion": "সার্ভার সংস্করণ: {version}",
+  "save": "সংরক্ষণ",
+  "reset": "রিসেট"
 }

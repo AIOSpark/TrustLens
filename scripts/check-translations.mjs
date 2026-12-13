@@ -3,7 +3,9 @@ import { join, basename } from 'path';
 
 const ROOT = join(import.meta.dirname, '..');
 const L10N_DIR = join(ROOT, 'apps/mobile/lib/l10n');
-const ALLOWED_WORDS = ['TrustLens', 'AIOSpark', 'UPI', 'OTP', 'SMS', 'WhatsApp', 'QR', 'PDF', 'PIN', 'KYC', 'CCTV', 'English'];
+// Protocol names such as https are the same in every language. https comes
+// before http so the shared part is removed in one step.
+const ALLOWED_WORDS = ['https', 'http', 'TrustLens', 'AIOSpark', 'UPI', 'OTP', 'SMS', 'WhatsApp', 'QR', 'PDF', 'PIN', 'KYC', 'CCTV', 'English'];
 const TEMPLATE_PLACEHOLDER = /\{\{[^}]+\}\}/g;
 
 function parseArb(text) {

@@ -7,6 +7,7 @@ import 'package:trustlens/core/router.dart';
 import 'package:trustlens/core/app_state.dart';
 import 'package:trustlens/core/api_client.dart';
 import 'package:trustlens/core/share_intent_store.dart';
+import 'package:trustlens/core/server_address_store.dart';
 import 'package:trustlens/l10n/localizations.dart';
 import 'package:trustlens/features/home/home_screen.dart';
 import 'package:trustlens/features/message_check/message_check_screen.dart';
@@ -14,8 +15,10 @@ import 'package:trustlens/features/link_check/link_check_screen.dart';
 
 const String _shareChannelName = 'com.trustlens.app/share';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Read a saved server address before the first request goes out.
+  await ServerAddressStore().load();
   runApp(const TrustLensApp());
 }
 

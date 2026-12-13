@@ -36,15 +36,25 @@ enum ApiErrorCode {
   accountSuspended,
 }
 
+/// The answer from GET /health.
+class ServerHealth {
+  final String version;
+
+  const ServerHealth({required this.version});
+}
+
 class ApiClient {
-  final String baseUrl;
+  final String? _baseUrlOverride;
   final AppState? appState;
 
   /// Called once when a refresh fails and the session has been cleared.
   static VoidCallback? onSessionExpired;
 
-  ApiClient({String? baseUrl, this.appState})
-      : baseUrl = baseUrl ?? ApiConfig.baseUrl;
+  ApiClient({String? baseUrl, this.appState}) : _baseUrlOverride = baseUrl;
+
+  /// The address used for every request. An address saved on the Settings
+  /// screen wins over the build value, so the app picks it up without a rebuild.
+  String get baseUrl => _baseUrlOverride ?? ApiConfig.baseUrl;
 
   /// Build a client that uses the signed-in session from the widget tree.
   static ApiClient forContext(BuildContext context) {
@@ -59,6 +69,37 @@ class ApiClient {
   }
 
   static const Duration _timeout = Duration(seconds: 20);
+
+  // ------------------------------------------------------------- connection
+
+  /// Ask the server for its health and version.
+  ///
+  /// This call sends no token and never clears the session, so a wrong address
+  /// cannot sign the user out.
+  Future<ApiResult<ServerHealth>> testConnection() async {
+    try {
+      final response =
+          await http.get(Uri.parse("$baseUrl/health")).timeout(_timeout);
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        return ApiResult.failure(_errorFor(response));
+      }
+      final data = jsonDecode(response.body);
+      if (data is! Map<String, dynamic>) {
+        return ApiResult.failure(ApiErrorCode.server);
+      }
+      return ApiResult.success(
+        ServerHealth(version: data["version"]?.toString() ?? ""),
+      );
+    } on TimeoutException {
+      return ApiResult.failure(ApiErrorCode.timeout);
+    } on SocketException {
+      return ApiResult.failure(ApiErrorCode.network);
+    } on http.ClientException {
+      return ApiResult.failure(ApiErrorCode.network);
+    } catch (_) {
+      return ApiResult.failure(ApiErrorCode.server);
+    }
+  }
 
   // ---------------------------------------------------------------- checks
 

@@ -208,5 +208,18 @@
   "qrPasteExample": "For example: a payment link, a UPI ID or a message.",
   "qrTextHint": "QR code text",
   "pleasePasteQr": "Please paste the QR code text to check.",
-  "qrScanUnavailable": "Camera scan is not available in this build. Paste the code text instead."
+  "qrScanUnavailable": "Camera scan is not available in this build. Paste the code text instead.",
+  "serverAddress": "Server address",
+  "serverAddressHelp": "Use an http or https address. If you do not give a path, the app adds the default path.",
+  "serverAddressInvalid": "Enter a valid http or https address.",
+  "serverAddressInUse": "The app uses this address for every request.",
+  "serverAddressSaved": "Server address saved.",
+  "serverAddressReset": "Server address is back to the default.",
+  "testConnection": "Test connection",
+  "testingConnection": "Testing connection...",
+  "connectionOk": "Connected",
+  "connectionFailed": "Could not connect.",
+  "serverVersion": "Server version: {version}",
+  "save": "Save",
+  "reset": "Reset"
 }
