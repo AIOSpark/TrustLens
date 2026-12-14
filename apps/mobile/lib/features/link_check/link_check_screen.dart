@@ -17,6 +17,7 @@ class LinkCheckScreen extends StatefulWidget {
 class _LinkCheckScreenState extends State<LinkCheckScreen> {
   final _urlController = TextEditingController();
   final _focusNode = FocusNode();
+  bool _saveHistory = false;
   bool _showEmptyError = false;
   ApiErrorCode? _errorCode;
   bool _isLoading = false;
@@ -66,6 +67,7 @@ class _LinkCheckScreenState extends State<LinkCheckScreen> {
     final response = await ApiClient.forContext(context).checkUrl(
       url: url,
       language: locale,
+      saveHistory: _saveHistory,
     );
 
     if (!mounted) return;
@@ -152,6 +154,15 @@ class _LinkCheckScreenState extends State<LinkCheckScreen> {
                     child: Text(l10n.translate("back")),
                   ),
                 ],
+              ),
+              const SizedBox(height: 8),
+              CheckboxListTile(
+                value: _saveHistory,
+                onChanged: (value) =>
+                    setState(() => _saveHistory = value ?? false),
+                title: Text(l10n.translate("saveHistory")),
+                contentPadding: EdgeInsets.zero,
+                dense: true,
               ),
               if (errorText != null) ...[
                 const SizedBox(height: 16),
