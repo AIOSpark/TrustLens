@@ -43,7 +43,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Compiled API and its dependencies
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/services/api/package.json ./package.json
-COPY --from=builder /app/services/api/package-lock.json ./package-lock.json
+COPY --from=builder /app/package-lock.json ./package-lock.json
 COPY --from=builder /app/services/api/dist ./dist
 
 # Compiled workspace packages. node_modules/@trustlens links point here.

@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { fileURLToPath } from "node:url";
 import { analyzeMessage } from "../modules/checks/message.js";
 import { analyzePhone } from "../modules/checks/phone.js";
 import { analyzeJobOffer } from "../modules/checks/job_offer.js";
@@ -260,7 +261,7 @@ describe("Accuracy report — M4 revised scoring", () => {
     };
 
     fs.writeFileSync(
-      "/workspace/chats/67dfec622e7203268730b1dc/trustlens/docs/accuracy-report.json",
+      fileURLToPath(new URL("../../../../docs/accuracy-report.json", import.meta.url)),
       JSON.stringify(report, null, 2)
     );
   });
